@@ -1,0 +1,248 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f5f6fc;
+    color: #292943;
+    display: flex;
+}
+
+aside {
+    width: 230px;
+    background: white;
+    min-height: 100vh;
+    padding: 30px 20px;
+    position: fixed;
+}
+
+aside h2 {
+    color: #6658e8;
+    margin-bottom: 45px;
+}
+
+aside p {
+    color: #999;
+    font-size: 11px;
+    margin-bottom: 15px;
+}
+
+aside a {
+    display: block;
+    padding: 14px;
+    margin: 8px 0;
+    color: #777;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+aside a.active, aside a:hover {
+    background: #efedff;
+    color: #6658e8;
+}
+
+.profile {
+    position: absolute;
+    bottom: 30px;
+    font-weight: bold;
+    font-size: 13px;
+}
+
+main {
+    margin-left: 230px;
+    padding: 35px;
+    width: calc(100% - 230px);
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+
+header h1 {
+    font-size: 25px;
+}
+
+header p {
+    color: #999;
+    margin-top: 10px;
+    font-size: 13px;
+}
+
+button {
+    background: #6658e8;
+    color: white;
+    border: none;
+    padding: 12px 18px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #5143ce;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    margin: 35px 0;
+}
+
+.stats div {
+    background: white;
+    padding: 22px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px #00000008;
+}
+
+.stats p {
+    color: #999;
+    font-size: 12px;
+}
+
+.stats h2 {
+    margin-top: 12px;
+    color: #6658e8;
+}
+
+.heading {
+    margin-bottom: 20px;
+}
+
+.board {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.column {
+    background: #ededf5;
+    padding: 17px;
+    border-radius: 12px;
+    min-height: 350px;
+}
+
+.column h3 {
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+.column h3 span {
+    float: right;
+    background: white;
+    padding: 4px 9px;
+    border-radius: 6px;
+}
+
+.task-card {
+    background: white;
+    padding: 15px;
+    margin-bottom: 12px;
+    border-radius: 10px;
+    box-shadow: 0 3px 10px #00000008;
+}
+
+.task-card h4 {
+    font-size: 13px;
+}
+
+.task-card p {
+    font-size: 11px;
+    color: #888;
+    margin-top: 9px;
+    overflow-wrap: anywhere;
+}
+
+.task-card select {
+    width: 100%;
+    padding: 8px;
+    margin-top: 12px;
+    border: 1px solid #eee;
+    border-radius: 6px;
+}
+
+.task-card .delete {
+    background: #fff0f0;
+    color: #d44;
+    margin-top: 10px;
+    padding: 8px;
+}
+
+.add-task {
+    width: 100%;
+    background: transparent;
+    color: #777;
+    border: 1px dashed #aaa;
+    margin-top: 15px;
+}
+
+.add-task:hover {
+    background: #efedff;
+    color: #6658e8;
+}
+
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: #0008;
+    justify-content: center;
+    align-items: center;
+    padding: 15px;
+}
+
+.modal.show {
+    display: flex;
+}
+
+form {
+    background: white;
+    padding: 25px;
+    border-radius: 14px;
+    width: 380px;
+    max-width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+}
+
+form h2 {
+    margin-bottom: 10px;
+}
+
+form input, form textarea, form select {
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 7px;
+    width: 100%;
+    font-family: inherit;
+}
+
+.close {
+    align-self: flex-end;
+    padding: 5px 12px;
+}
+
+@media(max-width: 850px) {
+    .board { grid-template-columns: 1fr; }
+    .stats { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media(max-width: 600px) {
+    aside { width: 65px; padding: 20px 8px; }
+    aside h2 { font-size: 0; margin-bottom: 35px; }
+    aside h2:first-letter { font-size: 25px; }
+    aside p, aside a, .profile { display: none; }
+    main { margin-left: 65px; width: calc(100% - 65px); padding: 20px 12px; }
+    header { flex-direction: column; align-items: flex-start; }
+    header h1 { font-size: 19px; }
+    .stats { gap: 8px; }
+    .stats div { padding: 12px; }
+}

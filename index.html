@@ -1,0 +1,79 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TaskFlow Dashboard</title>
+<link rel="stylesheet" href="index.css">
+<script src="index.js" defer></script>
+</head>
+<body>
+
+<aside>
+    <h2>✦ TaskFlow</h2>
+    <p>WORKSPACE</p>
+    <a class="active">▦ Dashboard</a>
+    <a>◷ My Tasks</a>
+    <a>▣ Projects</a>
+    <a>⚙ Settings</a>
+    <div class="profile">HS &nbsp; Hamza Shabbir</div>
+</aside>
+
+<main>
+    <header>
+        <div>
+            <h1>Welcome back, Hamza 👋</h1>
+            <p>Manage your tasks and stay productive.</p>
+        </div>
+        <button id="openModal">+ New Task</button>
+    </header>
+
+    <section class="stats">
+        <div><p>Total Tasks</p><h2 id="total">0</h2></div>
+        <div><p>To-Do</p><h2 id="todoCount">0</h2></div>
+        <div><p>In Progress</p><h2 id="progressCount">0</h2></div>
+        <div><p>Completed</p><h2 id="doneCount">0</h2></div>
+    </section>
+
+    <h2 class="heading">My Task Board</h2>
+
+    <section class="board">
+        <div class="column">
+            <h3>🟠 To-Do <span id="todoBadge">0</span></h3>
+            <div id="todoList"></div>
+            <button class="add-task" data-status="todo">+ Add Task</button>
+        </div>
+
+        <div class="column">
+            <h3>🟣 In Progress <span id="progressBadge">0</span></h3>
+            <div id="progressList"></div>
+            <button class="add-task" data-status="progress">+ Add Task</button>
+        </div>
+
+        <div class="column">
+            <h3>🟢 Done <span id="doneBadge">0</span></h3>
+            <div id="doneList"></div>
+            <button class="add-task" data-status="done">+ Add Task</button>
+        </div>
+    </section>
+</main>
+
+<div class="modal" id="modal">
+    <form id="taskForm">
+        <button type="button" id="close" class="close">×</button>
+        <h2>Create New Task</h2>
+        <input id="title" placeholder="Task Title" required>
+        <textarea id="description" placeholder="Description"></textarea>
+        <select id="priority">
+            <option>Low</option>
+            <option selected>Medium</option>
+            <option>High</option>
+        </select>
+        <input type="date" id="date">
+        <button type="submit">Create Task</button>
+    </form>
+</div>
+
+</body>
+</html>
