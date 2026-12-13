@@ -1,48 +1,114 @@
-
 const modal = document.getElementById("modal");
 const form = document.getElementById("taskForm");
 
-let tasks = JSON.parse(localStorage.getItem("tasks")) || [];
-let selectedStatus = "todo";
+const titleInput = document.getElementById("title");
+const descriptionInput = document.getElementById("description");
+const priorityInput = document.getElementById("priority");
+const dateInput = document.getElementById("date");
 
-function save() {
+let tasks = JSON.parse(localStorage.getItem("tasks")) || [];
+
+let selectedStatus = "todo";
+let editingId = null;
+
+// Save tasks in LocalStorage
+function saveTasks() {
     localStorage.setItem("tasks", JSON.stringify(tasks));
 }
 
-document.getElementById("openModal").onclick = () => {
-    selectedStatus = "todo";
+// Open modal
+function openModal(status = "todo", task = null) {
+
+    selectedStatus = status;
+    editingId = task ? task.id : null;
+
+    form.reset();
+
+    if (task) {
+        document.getElementById("modalHeading").textContent =
+            "Edit Task";
+
+        document.getElementById("submitBtn").textContent =
+            "Update Task";
+
+        titleInput.value = task.title;
+        descriptionInput.value = task.description;
+        priorityInput.value = task.priority;
+        dateInput.value = task.date || "";
+
+    } else {
+        document.getElementById("modalHeading").textContent =
+            "Create New Task";
+
+        document.getElementById("submitBtn").textContent =
+            "Create Task";
+    }
+
     modal.classList.add("show");
+}
+
+// Close modal
+function closeModal() {
+    modal.classList.remove("show");
+    editingId = null;
+    form.reset();
+}
+
+document.getElementById("openModal").onclick = () => {
+    openModal("todo");
 };
 
-document.getElementById("close").onclick = () =>
-    modal.classList.remove("show");
+document.getElementById("close").onclick = closeModal;
 
-document.querySelectorAll(".add-task").forEach(btn => {
-    btn.onclick = () => {
-        selectedStatus = btn.dataset.status;
-        modal.classList.add("show");
+// Add task buttons
+document.querySelectorAll(".add-task").forEach(button => {
+
+    button.onclick = () => {
+        openModal(button.dataset.status);
     };
+
 });
 
-form.onsubmit = e => {
+// Add and Update Task
+form.onsubmit = function(e) {
+
     e.preventDefault();
 
-    tasks.push({
-        id: Date.now(),
-        title: document.getElementById("title").value.trim(),
-        description: document.getElementById("description").value,
-        priority: document.getElementById("priority").value,
-        date: document.getElementById("date").value,
-        status: selectedStatus
-    });
+    const taskData = {
+        title: titleInput.value.trim(),
+        description: descriptionInput.value.trim(),
+        priority: priorityInput.value,
+        date: dateInput.value
+    };
 
-    save();
-    form.reset();
-    modal.classList.remove("show");
-    display();
+    if (!taskData.title) return;
+
+    if (editingId !== null) {
+
+        const task = tasks.find(t => t.id === editingId);
+
+        if (task) {
+            Object.assign(task, taskData);
+        }
+
+    } else {
+
+        tasks.push({
+            id: Date.now(),
+            ...taskData,
+            status: selectedStatus
+        });
+
+    }
+
+    saveTasks();
+    closeModal();
+    displayTasks();
 };
 
-function display() {
+// Display Tasks
+function displayTasks() {
+
     const lists = {
         todo: "todoList",
         progress: "progressList",
@@ -53,69 +119,169 @@ function display() {
         document.getElementById(id).innerHTML = "";
     });
 
-    Object.keys(lists).forEach(status => {
-        const filtered = tasks.filter(t => t.status === status);
-        const list = document.getElementById(lists[status]);
+    const counts = {
+        todo: 0,
+        progress: 0,
+        done: 0
+    };
 
-        filtered.forEach(task => {
-            const card = document.createElement("div");
-            card.className = "task-card";
+    tasks.forEach(task => {
 
-            const title = document.createElement("h4");
-            title.textContent = task.title;
+        const list = document.getElementById(lists[task.status]);
 
-            const desc = document.createElement("p");
-            desc.textContent = task.description || "No description";
+        if (!list) return;
 
-            const info = document.createElement("p");
-            info.textContent = task.priority + " Priority • " +
-                (task.date || "No due date");
+        counts[task.status]++;
 
-            const select = document.createElement("select");
+        const card = document.createElement("div");
+        card.className = "task-card";
+        card.draggable = true;
+        card.dataset.id = task.id;
 
-            [["todo", "To-Do"], ["progress", "In Progress"],
-             ["done", "Done"]].forEach(([value, label]) => {
-                const option = document.createElement("option");
-                option.value = value;
-                option.textContent = label;
-                select.appendChild(option);
-            });
+        // Drag start
+        card.addEventListener("dragstart", function(e) {
 
-            select.value = task.status;
-            select.onchange = () => {
-                task.status = select.value;
-                save();
-                display();
-            };
+            e.dataTransfer.setData("text/plain", String(task.id));
 
-            const del = document.createElement("button");
-            del.className = "delete";
-            del.textContent = "Delete";
-            del.onclick = () => {
-                tasks = tasks.filter(t => t.id !== task.id);
-                save();
-                display();
-            };
+            card.classList.add("dragging");
 
-            card.append(title, desc, info, select, del);
-            list.appendChild(card);
         });
 
-        if (!filtered.length) {
-            list.textContent = "No tasks yet";
-            list.className = "empty";
+        card.addEventListener("dragend", function() {
+            card.classList.remove("dragging");
+        });
+
+        // Task title
+        const heading = document.createElement("h4");
+        heading.textContent = task.title;
+
+        // Description
+        const desc = document.createElement("p");
+        desc.textContent = task.description || "No description";
+
+        // Priority
+        const priority = document.createElement("span");
+        priority.className = "priority " + task.priority;
+        priority.textContent = task.priority + " Priority";
+
+        // Due date
+        const dueDate = document.createElement("p");
+
+        if (task.date) {
+            dueDate.textContent = "📅 Due: " + task.date;
         } else {
-            list.className = "";
+            dueDate.textContent = "📅 No due date";
+        }
+
+        // Edit button
+        const editBtn = document.createElement("button");
+        editBtn.className = "edit";
+        editBtn.textContent = "Edit";
+
+        editBtn.onclick = () => {
+            openModal(task.status, task);
+        };
+
+        // Delete button
+        const deleteBtn = document.createElement("button");
+        deleteBtn.className = "delete";
+        deleteBtn.textContent = "Delete";
+
+        deleteBtn.onclick = () => {
+
+            if (confirm("Are you sure you want to delete this task?")) {
+
+                tasks = tasks.filter(t => t.id !== task.id);
+
+                saveTasks();
+                displayTasks();
+
+            }
+
+        };
+
+        const actions = document.createElement("div");
+        actions.className = "task-actions";
+
+        actions.append(editBtn, deleteBtn);
+
+        card.append(
+            heading,
+            desc,
+            priority,
+            dueDate,
+            actions
+        );
+
+        list.appendChild(card);
+
+    });
+
+    // Empty column message
+    Object.keys(lists).forEach(status => {
+
+        const list = document.getElementById(lists[status]);
+
+        if (counts[status] === 0) {
+            list.innerHTML = '<div class="empty">No tasks yet</div>';
         }
 
         document.getElementById(status + "Count").textContent =
-            filtered.length;
+            counts[status];
 
         document.getElementById(status + "Badge").textContent =
-            filtered.length;
+            counts[status];
+
     });
 
+    // Total tasks
     document.getElementById("total").textContent = tasks.length;
+
 }
 
-display();
+// Drag and Drop
+document.querySelectorAll(".task-list").forEach(list => {
+
+    list.addEventListener("dragover", function(e) {
+
+        e.preventDefault();
+        list.classList.add("drag-over");
+
+    });
+
+    list.addEventListener("dragleave", function(e) {
+
+        if (!list.contains(e.relatedTarget)) {
+            list.classList.remove("drag-over");
+        }
+
+    });
+
+    list.addEventListener("drop", function(e) {
+
+        e.preventDefault();
+
+        list.classList.remove("drag-over");
+
+        const taskId = Number(
+            e.dataTransfer.getData("text/plain")
+        );
+
+        const task = tasks.find(t => t.id === taskId);
+
+        if (task) {
+
+            task.status = list.dataset.status;
+
+            saveTasks();
+            displayTasks();
+
+        }
+
+    });
+
+});
+
+// Load saved tasks automatically
+displayTasks();
+
