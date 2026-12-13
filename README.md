@@ -1,2 +1,2 @@
 # taskflowkanbanboard
-manage our tasks todo,inprogress,done divide the tasks in three categories and rant it low,high,medium ,it help tomanage our tasks 
+TaskFlow is a modern Kanban Task Management Board built using HTML, CSS, and JavaScript. It allows users to create, edit, and delete tasks, set task priorities and due dates, and manage tasks across To-Do, In Progress, and Done columns using drag and drop. It also uses LocalStorage to save tasks and automatically load them when the website is refreshed. Module 1 (Foundation & UI) and Module 2 (Core Logic & Data) completed.
