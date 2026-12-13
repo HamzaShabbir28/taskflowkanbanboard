@@ -1,12 +1,11 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>TaskFlow Dashboard</title>
-<link rel="stylesheet" href="index.css">
-<script src="index.js" defer></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskFlow Dashboard</title>
+    <link rel="stylesheet" href="index.css">
+    <script src="index.js" defer></script>
 </head>
 <body>
 
@@ -39,39 +38,55 @@
     <h2 class="heading">My Task Board</h2>
 
     <section class="board">
+
         <div class="column">
             <h3>🟠 To-Do <span id="todoBadge">0</span></h3>
-            <div id="todoList"></div>
+            <div class="task-list" id="todoList" data-status="todo"></div>
             <button class="add-task" data-status="todo">+ Add Task</button>
         </div>
 
         <div class="column">
             <h3>🟣 In Progress <span id="progressBadge">0</span></h3>
-            <div id="progressList"></div>
+            <div class="task-list" id="progressList" data-status="progress"></div>
             <button class="add-task" data-status="progress">+ Add Task</button>
         </div>
 
         <div class="column">
             <h3>🟢 Done <span id="doneBadge">0</span></h3>
-            <div id="doneList"></div>
+            <div class="task-list" id="doneList" data-status="done"></div>
             <button class="add-task" data-status="done">+ Add Task</button>
         </div>
+
     </section>
 </main>
 
+<!-- Task Modal -->
 <div class="modal" id="modal">
+
     <form id="taskForm">
+
         <button type="button" id="close" class="close">×</button>
-        <h2>Create New Task</h2>
-        <input id="title" placeholder="Task Title" required>
-        <textarea id="description" placeholder="Description"></textarea>
+
+        <h2 id="modalHeading">Create New Task</h2>
+
+        <input type="text" id="title"
+               placeholder="Task Title" required>
+
+        <textarea id="description"
+                  placeholder="Description"></textarea>
+
+        <label for="priority">Task Priority</label>
         <select id="priority">
-            <option>Low</option>
-            <option selected>Medium</option>
-            <option>High</option>
+            <option value="Low">Low</option>
+            <option value="Medium" selected>Medium</option>
+            <option value="High">High</option>
         </select>
+
+        <label for="date">Due Date</label>
         <input type="date" id="date">
-        <button type="submit">Create Task</button>
+
+        <button type="submit" id="submitBtn">Create Task</button>
+
     </form>
 </div>
 
